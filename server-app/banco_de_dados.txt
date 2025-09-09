@@ -1,0 +1,25 @@
+CREATE DATABASE porta;
+USE porta;
+
+CREATE TABLE usuarios (
+    rfid VARCHAR(50) PRIMARY KEY,
+    nome VARCHAR(100),
+    RA int,
+    autorizado TINYINT(1) DEFAULT 0
+);
+
+CREATE TABLE horarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    rfid_usuario VARCHAR(50),
+    dia DATE,
+    hora_inicio DATETIME,
+    FOREIGN KEY (rfid_usuario) REFERENCES usuarios(rfid)
+);
+
+CREATE TABLE historico (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    rfid_usuario VARCHAR(50),
+    nome VARCHAR(100),
+    hora_entrada DATETIME
+);
+
